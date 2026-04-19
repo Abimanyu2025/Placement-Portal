@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Profile</h2>
+
+<form method="POST">
+    <input type="text" name="branch" value="{{ student.branch }}">
+    <input type="text" name="contact" value="{{ student.contact }}">
+    <input type="email" name="email" value="{{ student.email }}">
+    <input type="text" name="cgpa" value="{{ student.cgpa }}">
+
+    <button type="submit">Update</button>
+</form>
+
+{% endblock %}

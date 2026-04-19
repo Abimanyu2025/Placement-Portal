@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<!-- ===== COUNTS ===== -->
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    <div class="card">Students<br><b>{{ student_count }}</b></div>
+    <div class="card">Companies<br><b>{{ company_count }}</b></div>
+    <div class="card">Drives<br><b>{{ drive_count }}</b></div>
+    <div class="card">Applications<br><b>{{ application_count }}</b></div>
+</div>
+
+<hr>
+
+<!-- ================= STUDENTS ================= -->
+<h3>Students</h3>
+
+{% for s in students %}
+<div class="card">
+
+    <h4>{{ s.name }}</h4>
+
+    <p><b>Branch:</b> {{ s.branch }}</p>
+    <p><b>Email:</b> {{ s.email }}</p>
+    <p><b>CGPA:</b> {{ s.cgpa }}</p>
+
+    {% if s.id in student_apps_map %}
+        <p><b>Applied Drives:</b></p>
+        <ul>
+            {% for a in student_apps_map[s.id] %}
+                <li>
+                    {{ drive_map[a.drive_id].title }}
+                    → <span style="color:rgb(0, 0, 255);">{{ a.status }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No applications</p>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+<hr>
+
+<!-- ================= COMPANIES ================= -->
+<h3>Companies</h3>
+
+{% for c in companies %}
+<div class="card">
+
+    <h4>{{ c.name }}</h4>
+
+    <p><b>Email:</b> {{ c.email }}</p>
+    <p><b>Contact:</b> {{ c.contact }}</p>
+
+    <p>
+        <b>Status:</b> 
+        <span style="color:{% if c.status=='approved' %}green{% else %}red{% endif %}">
+            {{ c.status }}
+        </span>
+    </p>
+
+    {% if c.status != "approved" %}
+        <a href="/approve_company/{{ c.id }}">
+            <button>Approve Company</button>
+        </a>
+    {% endif %}
+
+    <h5>Applications</h5>
+
+    {% set has_drive = false %}
+    {% for d in drives %}
+        {% if d.company_id == c.id %}
+            {% set has_drive = true %}
+            <div style="margin-left:10px; padding:8px; border-left:3px solid #3498db;">
+
+                <b>{{ d.title }}</b><br>
+                Status: 
+                <span style="color: {% if d.status=='approved'%}green{%else %}orange{%endif%}">
+                    {{ d.status }}
+                </span>
+
+                {% if d.status != "approved" %}
+                    <br>
+                    <a href="/approve_drive/{{ d.id }}">
+                        <button>Approve Drive</button>
+                    </a>
+                {% endif %}
+
+            </div>
+
+
+             {% if not has_drive %}
+                <p>No drives posted</p>
+             {% endif %}
+            {% endif %}
+    {% endfor %}
+
+</div>
+{% endfor %}
+
+{% endblock %}

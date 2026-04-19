@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Applications</h2>
+
+{% for d in drives %}
+<div class="card">
+    <h3>{{ d.title }}</h3>
+
+    {% set has_app = false %}
+
+    {% for a in applications %}
+        {% if a.drive_id == d.id %}
+            {% set has_app = true %}
+            {% set s = student_map[a.student_id] %}
+
+            <div style="margin-bottom:10px; padding:10px; border:1px solid #ddd; border-radius:6px;">
+
+                <h4>{{ s.name }}</h4>
+
+                <p><b>Branch:</b> {{ s.branch }}</p>
+                <p><b>Email:</b> {{ s.email }}</p>
+                <p><b>Contact:</b> {{ s.contact }}</p>
+                <p><b>CGPA:</b> {{ s.cgpa }}</p>
+                
+                <p>
+                    <b>Status:</b> 
+                    <span style="color:blue;">{{ a.status }}</span>
+                </p>
+                {% if a.status == "applied" %}
+                <a href="/update_application/{{ a.id }}/Selected">
+                    <button>Select</button>
+                </a>
+                {% endif %}
+                {% if a.status == "applied" %}
+                <a href="/update_application/{{ a.id }}/Rejected">
+                    <button style="background:red;">Reject</button>
+                </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% endfor %}
+
+
+</div>
+{% endfor %}
+
+{% endblock %}

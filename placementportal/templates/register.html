@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Register as {{ role }}</h2>
+
+<form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    {% if role == "student" %}
+        <input type="text" name="branch" placeholder="Branch">
+        <input type="text" name="contact" placeholder="Contact">
+        <input type="email" name="email" placeholder="Email">
+        <input type="text" name="cgpa" placeholder="CGPA">
+    {% endif %}
+
+    {% if role == "company" %}
+        <input type="text" name="contact" placeholder="Contact">
+        <input type="email" name="email" placeholder="Email">
+    {% endif %}
+
+    <button type="submit">Register</button>
+</form>
+
+{% endblock %}

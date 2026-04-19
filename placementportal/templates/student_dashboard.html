@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome {{ student.name }}</h2>
+
+<a href="/edit_student"><button>Edit Profile</button></a>
+
+<h3>Available Applications</h3>
+
+{% for d in drives %}
+<div class="card">
+    <h4>{{ d.title }}</h4>
+    <p>Eligibility: {{ d.eligibility }}</p>
+    <p>Deadline: {{ d.deadline }}</p>
+
+    <a href="/apply/{{ d.id }}"><button>Apply</button></a>
+</div>
+{% endfor %}
+
+<h3>Your Applications</h3>
+
+{% for a in apps %}
+<div class="card">
+    Drive ID: {{ a.drive_id }} <br>
+    Status: {{ a.status }}
+</div>
+{% endfor %}
+
+{% endblock %}

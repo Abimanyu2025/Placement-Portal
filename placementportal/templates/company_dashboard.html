@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Company Dashboard - {{ company.name }}</h2>
+
+<a href="/edit_company"><button>Edit Profile</button></a>
+<a href="/company_applications"><button>View Applications</button></a>
+
+<h3>Create Drive</h3>
+
+<form method="POST">
+    <input type="text" name="title" placeholder="Job Title" required>
+    <input type="text" name="eligibility" placeholder="Eligibility">
+    <input type="text" name="deadline" placeholder="Deadline">
+
+    <p><button type="submit">Create</button></p>
+</form>
+
+<h3>Your Drives</h3>
+
+{% for d in drives %}
+<div class="card">
+    <h4>{{ d.title }}</h4>
+    <p>Status: {{ d.status }}</p>
+</div>
+{% endfor %}
+
+{% endblock %}
